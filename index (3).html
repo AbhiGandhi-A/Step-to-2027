@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking into 2027</title>
+<meta name="claude:search" content="An animated scroll story of a boy and a girl from 2020 to 2027: a first glimpse from a car, school days, college life, a first job and an engagement with both families. Each year has something to switch, pull, stretch, unzip or pop, and it ends with fireworks, crackers, confetti and flowers. A New Year website template.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===================== BASE ===================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#ffd166;--pink:#ff6b9a;--ink:#2b2250;--head:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
+html{background:#150f33}
+body{font-family:var(--body);color:var(--ink);overflow-x:hidden}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,.knob:focus-visible{outline:3px solid #4cc9f0;outline-offset:3px}
+
+/* ===================== TOP BAR ===================== */
+.top{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;pointer-events:none}
+.odo{display:flex;font:800 30px/38px var(--head);color:#fff;text-shadow:0 3px 12px #0007;height:38px;overflow:hidden}
+.odo span{display:block;transition:transform .8s cubic-bezier(.34,1.4,.5,1)}
+.odo i{display:block;font-style:normal;height:38px;width:.62em;text-align:center}
+.tools{display:flex;gap:8px;pointer-events:auto}
+.tools button{background:#ffffffe6;color:var(--ink);font-weight:800;font-size:13px;border-radius:99px;padding:8px 13px;box-shadow:0 4px 14px #0004}
+
+/* ===================== STORY CARDS ===================== */
+.card{position:fixed;z-index:4;left:50%;top:62px;width:min(370px,92vw);padding:14px 18px 16px;border-radius:22px;background:#fffffff2;box-shadow:0 18px 40px #0005;text-align:center;
+  opacity:0;visibility:hidden;transform:translate(-50%,-30px) perspective(700px) rotateX(-60deg) scale(.85);transform-origin:top;
+  transition:opacity .35s,transform .6s cubic-bezier(.34,1.4,.5,1),visibility .6s}
+.card.on{opacity:1;visibility:visible;transform:translate(-50%,0) perspective(700px) rotateX(0) scale(1)}
+.card h2{font:800 24px/1.15 var(--head)}
+.card p{font-size:14px;font-weight:500;margin:4px 0 10px;line-height:1.4}
+.status{font-weight:800;font-size:13px;color:#d6336c;min-height:18px;margin-top:8px}
+
+/* light switch */
+.switch{width:108px;height:52px;border-radius:99px;background:#b9b6d3;position:relative;transition:background .3s,box-shadow .3s}
+.switch::after{content:"";position:absolute;width:42px;height:42px;top:5px;left:5px;border-radius:50%;background:#fff;box-shadow:0 3px 8px #0005;transition:left .35s cubic-bezier(.34,1.7,.5,1)}
+.switch[aria-checked=true]{background:var(--gold);box-shadow:0 0 28px #ffd166}
+.switch[aria-checked=true]::after{left:61px}
+
+/* drag controls: pull cord, ribbon, stretch band, zip, lever */
+.track{position:relative;margin:0 auto;user-select:none}
+.knob{position:absolute;touch-action:none;cursor:grab;border:0;display:grid;place-items:center;font-weight:800;color:#fff}
+.knob:active{cursor:grabbing}
+.cord{height:96px;width:60px}
+.cord .line{position:absolute;left:29px;top:0;width:3px;background:#6c5b9e}
+.cord .knob{left:10px;width:40px;height:40px;border-radius:50%;background:var(--pink);box-shadow:0 5px 12px #0004}
+.ribbon,.band{height:52px;width:min(300px,100%);border-radius:99px;background:#eee9ff}
+.ribbon .fill,.band .fill{position:absolute;left:6px;top:22px;height:8px;border-radius:9px;background:repeating-linear-gradient(45deg,#ff6b9a 0 8px,#ffd166 8px 16px)}
+.ribbon .knob,.band .knob{top:4px;width:44px;height:44px;border-radius:50%;background:#7b5cff;font-size:22px}
+.zipbox{height:112px;width:100%;border-radius:14px;overflow:hidden;background:#2b2250}
+.photos{display:flex;justify-content:center;align-items:center;gap:10px;height:100%}
+.photos b{background:#fff;padding:6px 6px 16px;border-radius:4px;font-size:34px;font-weight:400;rotate:-7deg;box-shadow:0 5px 12px #0006}
+.photos b:nth-child(2){rotate:4deg}.photos b:nth-child(3){rotate:-3deg}
+.cover{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#3a86ff 0 14px,#3478e8 14px 28px)}
+.teeth{position:absolute;left:0;right:0;top:53px;height:6px;background:repeating-linear-gradient(90deg,#e9ecef 0 5px,#868e96 5px 9px)}
+.zipbox .knob{top:39px;width:34px;height:34px;border-radius:9px;background:var(--gold);color:var(--ink)}
+.lever{width:130px;height:100px}
+.lever .slot{position:absolute;left:57px;top:6px;width:16px;height:88px;border-radius:9px;background:#433a6b}
+.lever .knob{left:25px;width:80px;height:30px;border-radius:12px;background:linear-gradient(#ff8fab,#e5383b);box-shadow:0 6px 10px #0005;font-size:12px}
+
+/* ===================== FINALE ===================== */
+#finale{position:fixed;z-index:4;inset:52px 0 auto;text-align:center;pointer-events:none;visibility:hidden}
+#finale.on{visibility:visible}
+#finale h1{font:800 clamp(72px,20vw,170px)/1 var(--head);display:flex;justify-content:center}
+#finale h1 span{background:linear-gradient(#fff6c8,#ffb703 55%,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ffb703aa);opacity:0}
+#finale.on h1 span{animation:drop .9s cubic-bezier(.34,1.6,.5,1) forwards,float 2.4s ease-in-out 1.4s infinite}
+#finale h3{font:800 clamp(24px,6vw,44px) var(--head);color:#fff;text-shadow:0 0 18px #ff5d8f;opacity:0}
+#finale.on h3{animation:drop .8s .8s forwards}
+.party{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 10px;pointer-events:auto}
+.party button{padding:10px 15px;border-radius:99px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;box-shadow:0 5px 0 #b7a8e8}
+.party button:active{translate:0 4px;box-shadow:0 1px 0 #b7a8e8}
+#finale.on h1 span:nth-child(2){animation-delay:.12s,1.5s}#finale.on h1 span:nth-child(3){animation-delay:.24s,1.6s}#finale.on h1 span:nth-child(4){animation-delay:.36s,1.7s}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) rotate(-20deg) scale(.3)}to{opacity:1;transform:none}}
+@keyframes float{50%{translate:0 -9px}}
+
+/* ===================== BOTTOM ===================== */
+.timeline{position:fixed;z-index:5;bottom:8px;left:50%;translate:-50% 0;display:flex;gap:2px;background:#0006;padding:4px;border-radius:99px;max-width:98vw}
+.timeline button{background:none;color:#fff;font-weight:800;font-size:11px;padding:6px 7px;border-radius:99px;transition:.3s}
+.timeline button.on{background:var(--gold);color:var(--ink)}
+.hint{position:fixed;z-index:3;left:50%;bottom:46px;translate:-50% 0;color:#fff;font-weight:800;font-size:13px;text-shadow:0 2px 8px #000;animation:bob 1.2s infinite;transition:opacity .4s;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(7px)}}
+
+@media (max-width:520px){
+  .timeline{width:98vw;justify-content:space-between;gap:0}
+  .timeline button{font-size:10px;padding:6px 4px}
+  #finale{top:64px}
+}
+@media (max-height:520px){
+  .card{left:10px;width:300px;top:52px;transform:translate(-30px,0);padding:9px 12px}
+  .card.on{transform:none}
+  .card p{font-size:12px;margin-bottom:5px}
+  #finale h1{font-size:68px}
+}
+@media (prefers-reduced-motion:reduce){.card,.odo span{transition:none}#finale h1 span,#finale h3,.hint{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Animated story of a boy and a girl walking from 2020 to 2027"></canvas>
+
+<div class="top">
+  <div class="odo" id="odo" aria-live="polite"></div>
+  <div class="tools">
+    <button id="auto">▶ Auto play</button>
+    <button id="snd" aria-pressed="false">🔇 Sound</button>
+  </div>
+</div>
+
+<!-- ============ One card per chapter (data-ch = chapter number) ============ -->
+<section class="card" data-ch="0">
+  <h2>Before they met</h2>
+  <p>Scroll down. A girl is walking along the road, and a car is on its way…</p>
+</section>
+
+<section class="card" data-ch="1">
+  <h2>2020: First sight</h2>
+  <p>From the back seat of a car, he sees her. Flip the switch to roll the window down.</p>
+  <button class="switch" id="sw" role="switch" aria-checked="false" aria-label="Car window"></button>
+  <div class="status" id="s1">The window is up</div>
+</section>
+
+<section class="card" data-ch="2">
+  <h2>2021: School days</h2>
+  <p>Same school, new uniforms, new friends. Pull the cord to ring the bell.</p>
+  <div class="track cord" id="cord"><div class="line"></div><button class="knob" aria-label="Ring school bell">🔔</button></div>
+  <div class="status" id="s2">Waiting for the bell</div>
+</section>
+
+<section class="card" data-ch="3">
+  <h2>2022: He goes to college</h2>
+  <p>She is still at school. Untie her good-luck gift before he leaves.</p>
+  <div class="track ribbon" id="ribbon"><div class="fill"></div><button class="knob" aria-label="Untie ribbon">🎀</button></div>
+  <div class="status" id="s3">Something is inside</div>
+</section>
+
+<section class="card" data-ch="4">
+  <h2>2023: College festival</h2>
+  <p>She joins his college, just in time for the fest. Stretch the band to light it up.</p>
+  <div class="track band" id="band"><div class="fill"></div><button class="knob" aria-label="Stretch band">🪔</button></div>
+  <div class="status" id="s4">Festival lights 0%</div>
+</section>
+
+<section class="card" data-ch="5">
+  <h2>2024: Party night</h2>
+  <p>Music, lights and dancing. Tap the balloons to pop them.</p>
+  <div class="status" id="s6">0 of 8 popped</div>
+</section>
+
+<section class="card" data-ch="6">
+  <h2>2025: Café dates</h2>
+  <p>Coffee after class. Slide the zip to open their memories.</p>
+  <div class="track zipbox" id="zip">
+    <div class="photos"><b>🪔</b><b>🎉</b><b>☕</b></div>
+    <div class="cover"><div class="teeth"></div></div>
+    <button class="knob" aria-label="Open zip">⇥</button>
+  </div>
+  <div class="status" id="s5">Zipped</div>
+</section>
+
+<section class="card" data-ch="7">
+  <h2>2026: His first job</h2>
+  <p>He starts work while she is still in college. Pull the lever to open his offer letter.</p>
+  <div class="track lever" id="lever"><div class="slot"></div><button class="knob" aria-label="Pull lever">PULL</button></div>
+  <div class="status" id="s7">A letter has arrived</div>
+</section>
+
+<section class="card" data-ch="8">
+  <h2>November 2026: Engagement 💍</h2>
+  <p>Both families are here with flowers. Slide the ring across.</p>
+  <div class="track ribbon" id="ring"><div class="fill"></div><button class="knob" aria-label="Give the ring">💍</button></div>
+  <div class="status" id="s8">Waiting for the ring</div>
+</section>
+
+<div id="finale">
+  <h1 aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></h1>
+  <h3>Happy New Year! 🎉</h3>
+  <div class="party">
+    <button data-fx="fire">🎆 Fireworks</button>
+    <button data-fx="cracker">🧨 Crackers</button>
+    <button data-fx="bomb">🎊 Paper bomb</button>
+    <button data-fx="flower">🌸 Flower shower</button>
+    <button data-fx="again">↺ Walk again</button>
+  </div>
+</div>
+
+<div class="hint" id="hint">Scroll to start ↓</div>
+<nav class="timeline" id="tl" aria-label="Jump to year"></nav>
+<div id="space"></div>
+
+<script>
+/* =========================================================
+   SETTINGS: edit years and sky colours here
+   [label, sky top, sky bottom, ground, hill]
+========================================================= */
+const CHAPTERS = [
+  ['Start', '#6a5acd','#ffb4a2','#5b8c5a','#8d6a9f',2020],
+  ['2020',  '#2b2d6e','#f4845f','#3b3a63','#4b3f72',2020],
+  ['2021',  '#5aa9e6','#fde2b8','#4f9d5d','#8ab17d',2021],
+  ['2022',  '#1f6f8b','#f2c6a0','#3f7d5a','#3e6c7d',2022],
+  ['2023',  '#3d1e6d','#ff8c61','#6a4c7d','#7b3f75',2023],
+  ['2024',  '#0d0221','#6a1b9a','#241442','#33195c',2024],
+  ['2025',  '#7cc6e8','#ffe8d6','#7f9c6c','#b7b78a',2025],
+  ['2026',  '#3a86ff','#bde0fe','#3a9d6e','#6fbf8f',2026],
+  ['Nov💍', '#6d2e63','#ffc478','#8a4b52','#a85a6a',2026],
+  ['2027',  '#03001c','#301e67','#1d1740','#17113a',2027]
+];
+const N = CHAPTERS.length, SCREENS = 2;   // scroll screens per chapter
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cv = $('#world'), c = cv.getContext('2d');
+let W, H, S, L, baseY, U, lastW;   // U = scroll height of one screen
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+const lerp = (a,b,t) => a + (b-a)*t;
+const ease = t => t*t*(3-2*t);
+const rand = (a,b) => a + Math.random()*(b-a);
+const pick = a => a[Math.random()*a.length|0];
+const hex = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
+const mix = (a,b,t) => { const x=hex(a), y=hex(b); return `rgb(${x.map((v,i)=>lerp(v,y[i],t)|0)})`; };
+const COLORS = ['#ff5d8f','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff924c','#ffffff'];
+
+function resize(){
+  const d = Math.min(devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*d; cv.height = H*d; c.setTransform(d,0,0,d,0,0);
+  S = Math.min(H*0.27, W*0.6)/200;          // character size
+  L = Math.max(W*1.5, 950);                 // world length of one year
+  baseY = H*0.84;
+  // phone address bars change the height while scrolling: don't let that move the story
+  if(!U || W!==lastW || Math.abs(H-U)>160){
+    const at = U ? scrollY/U : 0;
+    U = H; lastW = W;
+    $('#space').style.height = (N*SCREENS+1)*U + 'px';
+    if(at) scrollTo(0, at*U);
+  }
+}
+addEventListener('resize', resize); resize();
+
+/* ===================== STATE ===================== */
+const st = {ring:false, light:false, bell:-9, gift:false, garden:0, zip:false, lantern:false, popped:0};
+const ease_ = {light:0, gift:0, garden:0};   // smoothed values for animation
+let u = 0, camX = 0, chapter = -1, time = 0, soundOn = false;
+
+/* ===================== CAMERA: [scroll position, distance in years] =====
+   Flat parts are pauses, used for the car scene and the school goodbye. */
+const CAM = [[0,0],[.9,0],[1,.1],[1.3,.4],[1.72,.4],[2,1.1],[3,2.1],[3.25,2.3],[3.65,2.3],[4,3.1],
+  [4.4,3.6],[4.8,3.6],[5,4.1],[5.3,4.4],[5.75,4.4],[6,5.1],[6.3,5.4],[6.75,5.4],[7,6.1],
+  [8,7.1],[8.25,7.35],[8.75,7.35],[9,8.1],[9.35,8.45],[10,8.45]];
+function camAt(v){
+  for(let i=1;i<CAM.length;i++) if(v<=CAM[i][0]){
+    const [a,p]=CAM[i-1], [b,q]=CAM[i]; return lerp(p,q,(v-a)/(b-a))*L; }
+  return 8.45*L;
+}
+const prog = (a,b) => ease(clamp((u-a)/(b-a)));     // 0..1 while u goes from a to b
+const schoolX = () => 2.3*L - .1*W;                // where she waits in 2022
+
+/* ===================== STAIRS: one flight for every new year ===================== */
+const STEP = () => 11*S, RUN = () => 34*S;
+const stairX = k => (k-0.9)*L;               // where year k begins
+function elev(x){
+  let e = 0;
+  for(let k=1;k<N;k++){
+    const start = stairX(k) - RUN()*4;
+    if(x > start) e += Math.min(4, Math.floor((x-start)/RUN())+1) * STEP();
+  }
+  return e;
+}
+let camE = 0;
+const gy = wx => baseY - (elev(wx) - camE);  // screen height of the ground
+const sx = wx => wx - camX + W/2;            // world x -> screen x
+
+/* ===================== SOUND ===================== */
+let ac;
+function boom(dur=.35, freq=900, vol=.25){
+  if(!soundOn) return;
+  ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+  const b = ac.createBuffer(1, ac.sampleRate*dur, ac.sampleRate), d = b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/d.length, 3);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = b; f.type='lowpass'; f.frequency.value=freq; g.gain.value=vol;
+  s.connect(f).connect(g).connect(ac.destination); s.start();
+}
+
+/* ===================== PARTICLES ===================== */
+let parts = [], rockets = [], balloons = [], lanterns = [];
+const add = p => { if(parts.length < 1400) parts.push(Object.assign({vx:0,vy:0,g:.06,drag:.99,life:1,fade:.01,r:3,rot:rand(0,6),spin:rand(-.2,.2),color:pick(COLORS),type:'dot'}, p)); };
+function burst(x,y,n,type,speed=6,extra={}){
+  for(let i=0;i<n;i++){ const a=rand(0,6.283), v=rand(1,speed); add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,type,...extra}); }
+}
+function firework(x = rand(W*.1,W*.9), y = rand(H*.08,H*.45)){
+  rockets.push({x:x+rand(-40,40), y:H, tx:x, ty:y, t:0, color:pick(COLORS)}); boom(.15,2500,.06);
+}
+function explode(r){
+  const ring = Math.random()<.35, color2 = pick(COLORS), n = reduce?30:90;
+  for(let i=0;i<n;i++){
+    const a = i/n*6.283, v = ring ? 5 : rand(1,6.5);
+    add({x:r.tx,y:r.ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,color:i%3?r.color:color2,type:'spark',g:.05,drag:.965,fade:rand(.01,.018),r:2.4});
+  }
+  boom(.7,700,.3);
+}
+function paperBomb(){
+  for(const side of [0,1]) for(let i=0;i<(reduce?30:110);i++)
+    add({x:side?W:0, y:H*.85, vx:(side?-1:1)*rand(2,W/70+3), vy:rand(-H/45,-4), type:'paper', g:.22, drag:.975, fade:.005, r:rand(4,8)});
+  boom(.4,1800,.35);
+}
+function flowerShower(){
+  for(let i=0;i<(reduce?30:90);i++)
+    add({x:rand(0,W), y:rand(-H*.8,-10), vx:rand(-.6,.6), vy:rand(1,2.5), g:.004, drag:1, fade:.0025, type:'flower', r:rand(5,10), color:pick(['#ff5d8f','#ffb3c6','#ffd166','#fff','#c77dff']), spin:rand(-.04,.04)});
+}
+let crackerT = 0;
+const crackers = () => crackerT = 3.5;
+
+function flowerShape(x,y,r,color,rot){
+  c.save(); c.translate(x,y); c.rotate(rot); c.fillStyle=color;
+  for(let i=0;i<5;i++){ c.rotate(1.2566); c.beginPath(); c.ellipse(0,-r*.62,r*.42,r*.62,0,0,7); c.fill(); }
+  c.fillStyle='#ffca3a'; dot(0,0,r*.34); c.restore();
+}
+function dot(x,y,r){ c.beginPath(); c.arc(x,y,Math.max(0,r),0,7); c.fill(); }
+function heart(x,y,r){
+  c.beginPath(); c.moveTo(x,y+r*.8);
+  c.bezierCurveTo(x-r*1.5,y-r*.2,x-r*.7,y-r*1.2,x,y-r*.35);
+  c.bezierCurveTo(x+r*.7,y-r*1.2,x+r*1.5,y-r*.2,x,y+r*.8); c.fill();
+}
+function rr(x,y,w,h,r){ c.beginPath(); c.roundRect ? c.roundRect(x,y,w,h,r) : c.rect(x,y,w,h); c.fill(); }
+
+function drawParticles(k){
+  for(const p of parts){
+    p.vx *= Math.pow(p.drag,k); p.vy = p.vy*Math.pow(p.drag,k) + p.g*k;
+    p.x += p.vx*k; p.y += p.vy*k; p.rot += p.spin*k; p.life -= p.fade*k;
+    c.globalAlpha = clamp(p.life*2); c.fillStyle = p.color;
+    if(p.type==='paper'){
+      if(p.vy>1.6){ p.vy=1.6; p.vx += Math.sin(time*4+p.rot)*.12; }
+      c.save(); c.translate(p.x,p.y); c.rotate(p.rot); c.scale(1,Math.cos(time*9+p.rot)); c.fillRect(-p.r,-p.r/2,p.r*2,p.r); c.restore();
+    } else if(p.type==='flower') flowerShape(p.x+Math.sin(time*2+p.rot)*12,p.y,p.r,p.color,p.rot);
+    else if(p.type==='heart') heart(p.x,p.y,p.r);
+    else if(p.type==='note'){ c.font=`800 ${p.r}px sans-serif`; c.textAlign='center'; c.fillText('♪',p.x+Math.sin(time*5+p.rot)*8,p.y); }
+    else if(p.type==='cap'){ c.save(); c.translate(p.x,p.y); c.rotate(p.rot); c.fillStyle='#111'; c.beginPath(); c.moveTo(-p.r*2,0); c.lineTo(0,-p.r); c.lineTo(p.r*2,0); c.lineTo(0,p.r); c.fill(); c.fillRect(-p.r,0,p.r*2,p.r); limb([[0,0],[p.r*1.5,p.r*1.6]],2,'#ffd166'); c.restore(); }
+    else if(p.type==='fly'){ p.vy += rand(-.2,.17); const f=Math.abs(Math.sin(time*14+p.rot));
+      c.beginPath(); c.ellipse(p.x-p.r*f,p.y,p.r*f,p.r*1.3,-.5,0,7); c.ellipse(p.x+p.r*f,p.y,p.r*f,p.r*1.3,.5,0,7); c.fill(); }
+    else if(p.type==='spark'){ c.strokeStyle=p.color; c.lineWidth=p.r; c.lineCap='round'; c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(p.x-p.vx*2.5,p.y-p.vy*2.5); c.stroke(); }
+    else dot(p.x,p.y,p.r);
+  }
+  c.globalAlpha = 1;
+  parts = parts.filter(p => p.life>0 && p.y<H+40);
+  for(const r of rockets){
+    r.t += .022*k; const e = 1-Math.pow(1-clamp(r.t),2);
+    const x = lerp(r.x,r.tx,e), y = lerp(H,r.ty,e);
+    c.fillStyle = r.color; dot(x,y,3);
+    add({x,y,vx:rand(-.4,.4),vy:rand(.5,2),color:'#ffd166',r:1.6,fade:.05,g:0});
+    if(r.t>=1) explode(r);
+  }
+  rockets = rockets.filter(r => r.t<1);
+}
+
+/* ===================== CHARACTERS (jointed, drawn on canvas) ===================== */
+const people = {
+  boy:  {boy:true,  x:0, prev:null, phase:0, amp:0, face:1, wear:null, flip:0},
+  girl: {boy:false, x:0, prev:null, phase:1.6, amp:0, face:1, wear:null, flip:0}
+};
+/* CLOTHES: change colours here. size = how grown up they look */
+const WEAR = {
+  boy:{
+    school: {size:.84, top:'#f1f3f5', dark:'#ced4da', legs:'#27408b', legsD:'#1d3070', shoe:'#212529', tie:'#e03131', bag:'#1c7ed6'},
+    college:{size:.96, top:'#3d5a80', dark:'#2c425f', legs:'#8d6e4a', legsD:'#6f563a', shoe:'#f8f9fa', tee:'#fff', bag:'#343a40'},
+    smart:  {size:1,   top:'#0b7285', dark:'#095c6b', legs:'#343a40', legsD:'#212529', shoe:'#5c3d2e', tee:'#fff', tie:'#f08c00', brief:true},
+    wedding:{size:1,   top:'#f6e7c1', dark:'#e6d29e', legs:'#fffaf0', legsD:'#e9e2d0', shoe:'#8c2f39', sherwani:true},
+    party:  {size:1,   top:'#ff8c42', dark:'#dd7130', legs:'#33416b', legsD:'#263155', shoe:'#f8f9fa', hood:true}
+  },
+  girl:{
+    casual: {size:.8,  top:'#20a39e', dark:'#17807c', shoe:'#7b2cbf', dress:true},
+    school: {size:.84, top:'#f1f3f5', dark:'#ced4da', skirt:'#27408b', shoe:'#212529', sock:true, tie:'#e03131', bag:'#e8590c'},
+    college:{size:.96, top:'#f4a261', dark:'#d98a4b', legs:'#355070', legsD:'#273c56', shoe:'#f8f9fa', bag:'#7048e8'},
+    wedding:{size:1,   top:'#c1121f', dark:'#9d0f19', shoe:'#d4a017', lehenga:true},
+    party:  {size:1,   top:'#e5486f', dark:'#c23359', shoe:'#7b2cbf', dress:true}
+  }
+};
+const wearFor = B => u>=9?'party' : u>=8?'wedding' : B ? (u>=7?'smart':u>=3?'college':'school') : (u>=4?'college':u>=2?'school':'casual');
+
+function limb(pts, w, color){
+  c.strokeStyle=color; c.lineWidth=w; c.lineCap=c.lineJoin='round';
+  c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach(p=>c.lineTo(...p)); c.stroke();
+}
+const joint = (p,a,len) => [p[0]+Math.sin(a)*len, p[1]+Math.cos(a)*len];
+function reach(s,t,l1,l2){                       // two-bone arm that reaches a target
+  const dx=t[0]-s[0], dy=t[1]-s[1], d=clamp(Math.hypot(dx,dy),1,l1+l2-.01);
+  const a=Math.atan2(dy,dx), b=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));
+  const e=[s[0]+Math.cos(a+b)*l1, s[1]+Math.sin(a+b)*l1];
+  return [s, e, [s[0]+Math.cos(a)*d, s[1]+Math.sin(a)*d]];
+}
+function backHair(hx,hy,swing,A){
+  c.fillStyle='#4a2518';
+  c.beginPath(); c.moveTo(hx-8,hy-22);
+  c.bezierCurveTo(hx-36,hy-18,hx-28-swing,hy+22,hx-40-swing*1.6-A*8,hy+50);
+  c.bezierCurveTo(hx-14-swing,hy+44,hx-4,hy+20,hx+8,hy); c.fill();
+}
+function drawHead(B, hx, hy, happy, bow='#ffd166', hair){
+  const skin = B?'#e8ad7f':'#f3bd93';
+  c.fillStyle=skin; dot(hx,hy,24); dot(hx-7,hy+3,6);
+  const blink = (time+(B?0:1.7))%3.6 < .13;
+  c.fillStyle='#2b1b17'; c.strokeStyle='#2b1b17'; c.lineWidth=2; c.lineCap='round';
+  for(const ex of [hx+6, hx+17]){
+    if(blink || happy){ c.beginPath(); c.arc(ex,hy,3.4,Math.PI,0); c.stroke(); }
+    else { dot(ex,hy-1,3.2); c.fillStyle='#fff'; dot(ex+1,hy-2.2,1.1); c.fillStyle='#2b1b17'; }
+    if(!B && !blink){ c.beginPath(); c.moveTo(ex+2,hy-3.5); c.lineTo(ex+5.5,hy-6); c.stroke(); }
+  }
+  c.beginPath(); c.arc(hx+12,hy+8,6,.25,2.7); c.stroke();
+  c.fillStyle='#ff6b6b66'; dot(hx+1,hy+8,4.5); dot(hx+21,hy+7,3);
+  if(B){                                           // short spiky hair
+    c.fillStyle=hair||'#231815'; c.beginPath();
+    c.moveTo(hx-22,hy+9); c.quadraticCurveTo(hx-36,hy-22,hx-8,hy-29);
+    c.lineTo(hx-3,hy-36); c.lineTo(hx+3,hy-29); c.lineTo(hx+12,hy-36); c.lineTo(hx+14,hy-27);
+    c.quadraticCurveTo(hx+30,hy-25,hx+24,hy-9); c.quadraticCurveTo(hx+5,hy-20,hx-9,hy-10);
+    c.quadraticCurveTo(hx-13,hy+3,hx-22,hy+9); c.fill();
+  } else {                                         // fringe and bow
+    c.fillStyle=hair||'#4a2518'; c.beginPath();
+    c.moveTo(hx-23,hy+6); c.bezierCurveTo(hx-32,hy-36,hx+26,hy-40,hx+26,hy-5);
+    c.quadraticCurveTo(hx+14,hy-19,hx+5,hy-15); c.quadraticCurveTo(hx-10,hy-9,hx-12,hy+13); c.fill();
+    if(!bow) return;
+    c.fillStyle=bow; const bx=hx-9, by=hy-24;
+    c.beginPath(); c.moveTo(bx,by); c.lineTo(bx-13,by-10); c.lineTo(bx-12,by+6); c.closePath();
+    c.moveTo(bx,by); c.lineTo(bx+12,by-11); c.lineTo(bx+13,by+5); c.closePath(); c.fill(); dot(bx,by,3.5);
+  }
+}
+
+/* pose: {hold:[screenX,screenY], cheer:0..1, wave:bool} */
+function drawPerson(P, x, groundY, pose={}, dt=0){
+  const B=P.boy, ph=P.phase, A=P.amp, f=P.face;
+  const id = wearFor(B);
+  if(P.wear && P.wear!==id){                       // outfit change: spin and sparkle
+    P.flip=1;
+    for(let i=0;i<26;i++) add({x:x+rand(-35,35)*S, y:groundY-rand(10,190)*S, vx:rand(-2,2), vy:rand(-2.5,.5), g:.02, fade:.022, r:rand(3,6), type:'flower', color:pick(['#fff','#ffd166','#4cc9f0'])});
+  }
+  P.wear=id; P.flip=Math.max(0,P.flip-dt*1.4);
+  const o = WEAR[B?'boy':'girl'][id], Z = S*o.size;
+  const skin = B?'#e8ad7f':'#f3bd93', skinD = B?'#d39468':'#dca47a';
+  const legs = [0, Math.PI].map(q => {
+    const th = Math.sin(ph+q)*.5*A, sh = th - Math.max(0,Math.cos(ph+q))*.95*A;
+    const knee = joint([0,0],th,44), foot = joint(knee,sh,42);
+    return {knee,foot};
+  });
+  const hipY = -Math.max(legs[0].foot[1], legs[1].foot[1]) - 5;   // lowest foot stays on the floor
+  const jump = (pose.cheer||0) * Math.abs(Math.sin(time*5 + (B?0:1.4)))*28 + Math.sin(P.flip*Math.PI)*30 + (pose.dance?Math.abs(Math.sin(time*7))*12:0);
+  const breathe = Math.sin(time*2.4+(B?0:1))*1.3;
+  const spin = P.flip ? Math.cos(P.flip*Math.PI*4) : 1;
+
+  c.fillStyle='#0004'; c.beginPath(); c.ellipse(x,groundY+2,34*Z*(1-jump/90),7*Z,0,0,7); c.fill();
+  c.save(); c.translate(x, groundY - jump*Z); c.scale(Z*f*spin, Z); c.translate(0,hipY);
+  const sh = [A*3, -54-breathe];
+
+  const leg = (i,far) => {
+    const {knee,foot}=legs[i], cover=o.legs;
+    limb([[0,0],knee,foot], cover?(B?16:14):11, cover?(far?o.legsD:o.legs):(far?skinD:skin));
+    if(o.sock) limb([[lerp(knee[0],foot[0],.45),lerp(knee[1],foot[1],.45)],foot], 12, '#fff');
+    c.fillStyle=o.shoe; rr(foot[0]-8,foot[1]-5,23,11,6);
+    c.fillStyle = B?'#e5383b':'#ffd166'; c.fillRect(foot[0]-7,foot[1]+3,21,3);
+  };
+  const arm = (i,col) => {                       // 0 = near arm, 1 = far arm
+    let pts;
+    const holdThis = pose.hold && (i===0 ? B : !B);
+    if(pose.cheer){ const w=Math.sin(time*9+i)*.18, side=i?-1:1;
+      const e=joint(sh, side*(2.25+w), 27); pts=[sh,e,joint(e,side*(2.8+w),27)]; }
+    else if(pose.dance){ const a=2.1+Math.sin(time*7+i*3.14+(B?0:1.5))*.8, e=joint(sh,a*(i?-.55:.8),27); pts=[sh,e,joint(e,a*(i?-1.2:1.25),27)]; }
+    else if(pose.wave && i===0){ const e=joint(sh,1.7,27); pts=[sh,e,joint(e,2.9+Math.sin(time*9)*.35,27)]; }
+    else if(holdThis){ const t=[(pose.hold[0]-x)/(Z*f), (pose.hold[1]-groundY)/Z - hipY]; pts=reach(sh,t,28,28); }
+    else { const a=Math.sin(ph+(i?0:Math.PI))*.55*A+.05, e=joint(sh,a,27); pts=[sh,e,joint(e,a+.3+A*.25,27)]; }
+    limb(pts, 10, i?skinD:skin);
+    limb([pts[0],pts[1]], 13, col);
+    if(B || o.gown) limb([pts[1],[lerp(pts[1][0],pts[2][0],.7),lerp(pts[1][1],pts[2][1],.7)]], 12, col);
+    c.fillStyle=skin; dot(pts[2][0],pts[2][1],6.5);
+    if(o.brief && i===0 && !holdThis){ const [hx0,hy0]=pts[2]; c.strokeStyle='#5c3d2e'; c.lineWidth=3; c.strokeRect(hx0-6,hy0+3,12,8); c.fillStyle='#7f5539'; rr(hx0-18,hy0+8,36,25,5); }
+  };
+
+  const hx = sh[0]+3, hy = sh[1]-32 + (A? Math.sin(ph*2)*1.2:0);
+  if(!B) backHair(hx,hy,Math.sin(ph*2)*5*A + Math.sin(time*2)*2,A);
+  arm(1, o.dark);
+  if(o.bag){ c.fillStyle=o.bag; rr(sh[0]-31,sh[1]+1,22,40,9); c.fillStyle='#0003'; rr(sh[0]-29,sh[1]+22,16,14,5); }
+  leg(1, true); leg(0, false);
+
+  const fl = Math.sin(ph*2)*4*A;
+  if(o.lehenga){
+    c.fillStyle=o.top; c.beginPath(); c.moveTo(-13,-22); c.quadraticCurveTo(-26,10,-44-fl,50); c.quadraticCurveTo(0,62+fl,44-fl,50); c.quadraticCurveTo(26,10,14,-22); c.fill();
+    limb([[-41-fl,47],[-18,54],[18,54],[41-fl,47]],7,'#ffd166');
+    c.fillStyle='#ffd166'; for(let i=0;i<9;i++) dot(-24+i*6-fl/2, 22+(i%2)*13, 2.6);
+    limb([[0,-20],[sh[0],sh[1]+5]],27,o.top);
+    limb([[sh[0]-12,sh[1]+3],[12,-22],[24,22]],9,'#ff8fab'); limb([[-13,-21],[14,-21]],6,'#ffd166');
+  } else if(o.sherwani){
+    c.fillStyle=o.top; c.beginPath(); c.moveTo(sh[0]-15,sh[1]); c.lineTo(-24-fl/2,30); c.lineTo(24-fl/2,30); c.lineTo(sh[0]+16,sh[1]); c.fill();
+    limb([[-23,28],[23,28]],5,'#d4a017'); limb([[sh[0]+7,sh[1]+4],[9,26]],3,'#d4a017');
+    limb([[sh[0]-12,sh[1]+4],[14,-6]],10,'#8c2f39');
+  } else if(o.dress){
+    c.fillStyle=o.top; c.beginPath();
+    c.moveTo(sh[0]-12,sh[1]); c.quadraticCurveTo(-9,-22,-31-fl,27);
+    c.quadraticCurveTo(0,37+fl,31-fl,27); c.quadraticCurveTo(9,-22,sh[0]+13,sh[1]); c.fill();
+    c.fillStyle='#fff9'; for(const [a,b] of [[-14,16],[0,22],[14,15],[-4,0],[6,-34]]) dot(a-fl/2,b,2.4);
+    limb([[-11,-19],[12,-19]],6,'#ffd166');
+  } else {
+    limb([[0,-4],[sh[0],sh[1]+4]], B?32:27, o.top);
+    if(o.tee) limb([[sh[0]+7,sh[1]+3],[8,-12]],9,o.tee);
+    if(o.hood){ c.fillStyle=o.dark; dot(sh[0]-12,sh[1]-1,10); c.fillStyle='#fff'; c.fillRect(sh[0]+4,sh[1]+2,2.5,16); c.fillRect(sh[0]+10,sh[1]+2,2.5,13); }
+    if(o.skirt){
+      c.fillStyle=o.skirt; c.beginPath(); c.moveTo(-13,-20); c.lineTo(-27-fl,25); c.lineTo(27-fl,25); c.lineTo(14,-20); c.fill();
+      c.strokeStyle='#fff3'; c.lineWidth=2; for(const k of [-1,0,1]){ c.beginPath(); c.moveTo(k*7,-16); c.lineTo(k*15-fl,24); c.stroke(); }
+    } else { c.fillStyle=o.legs; rr(-15,-11,30,17,7); }
+  }
+  if(o.tie){ limb([[sh[0]+7,sh[1]+6],[9,-24]],5,o.tie); c.fillStyle=o.tie; dot(sh[0]+7,sh[1]+6,4.5); }
+  if(o.bag) limb([[sh[0]-10,sh[1]+4],[sh[0]-3,sh[1]+30]],5,o.bag);
+
+  limb([[sh[0]+1,sh[1]],[hx,hy+18]], 10, skin);    // neck
+  drawHead(B, hx, hy, pose.cheer||pose.dance, id==='school'?'#e03131':'#ffd166');
+  if(o.lehenga){ c.fillStyle='#d00000'; dot(hx+13,hy-10,2.6); limb([[hx-2,hy-27],[hx+10,hy-17]],2,'#ffd166'); c.fillStyle='#ffd166'; dot(hx-4,hy+12,4); }
+  arm(0, o.top);
+  c.restore();
+}
+
+function movePerson(P, wx, idleFace){
+  const d = P.prev===null ? 0 : wx - P.prev; P.prev = wx;
+  const moving = Math.abs(d) > .4;
+  if(moving){ P.face = Math.sign(d); P.phase += Math.min(.32, Math.abs(d)/(150*S)*6.283); }
+  else if(P.amp < .25) P.face = idleFace;
+  P.amp = lerp(P.amp, moving?1:0, moving?.2:.1);
+}
+
+/* ===================== CAR, SCHOOL, COLLEGE ===================== */
+let wheel=0, carPrev=null;
+function drawCar(){
+  if(u<1 || u>=2) { carPrev=null; return; }
+  const t=u-1, girlOff=.17*W, stop=-.2*W;
+  const off = t<.34 ? lerp(-W/2-170*S, stop, prog(1,1.34)) : t<.72 ? stop : lerp(stop, W/2+180*S, prog(1.72,1.98));
+  const wx=camX+off, x=sx(wx), y=gy(wx)+3;
+  if(carPrev!==null) wheel += (wx-carPrev)/(24*S); carPrev=wx;
+  const parked = t>.32 && t<.74;
+  c.fillStyle='#0004'; c.beginPath(); c.ellipse(x,y,135*S,9*S,0,0,7); c.fill();
+  c.save(); c.translate(x,y); c.scale(S,S); if(!parked) c.translate(0,Math.sin(time*22)*.8);
+  c.fillStyle='#ffe9a855'; c.beginPath(); c.moveTo(126,-52); c.lineTo(250,-70); c.lineTo(250,-8); c.fill();   // headlight
+  c.fillStyle='#d6336c'; c.beginPath(); c.moveTo(-96,-66); c.quadraticCurveTo(-82,-132,-40,-134); c.lineTo(38,-134); c.quadraticCurveTo(66,-130,94,-66); c.fill();
+  c.fillStyle='#241f45'; rr(-78,-122,70,58,12); rr(0,-122,62,58,12);
+  // driver (a grown-up) in front
+  c.save(); c.translate(24,-82); c.scale(.72,.72); c.fillStyle='#c98f65'; dot(0,0,24); c.fillStyle='#495057'; c.beginPath(); c.arc(0,-3,26,3.1,6.2); c.fill(); c.restore();
+  // him, in the back seat
+  c.save(); c.translate(-42,-84); c.scale(.74,.74);
+  c.fillStyle='#ff8c42'; rr(-19,19,38,24,12); drawHead(true,0,0,ease_.light>.6 && parked); c.restore();
+  const down=ease_.light*52;                                           // window glass
+  c.save(); c.beginPath(); c.rect(-78,-122,70,58); c.clip();
+  c.fillStyle='#bde0fe55'; rr(-78,-122+down,70,58,12); limb([[-66,-108+down],[-46,-120+down]],4,'#fff8'); c.restore();
+  c.fillStyle='#bde0fe44'; rr(0,-122,62,58,12);
+  c.fillStyle='#ff5d8f'; rr(-128,-70,256,54,24);
+  c.fillStyle='#fff5'; c.fillRect(-112,-58,222,4);
+  c.fillStyle='#ffe066'; rr(112,-58,14,14,5); c.fillStyle='#c1121f'; rr(-128,-58,9,16,3);
+  for(const wxl of [-76,76]){
+    c.fillStyle='#16132b'; dot(wxl,-18,25); c.fillStyle='#ced4da'; dot(wxl,-18,12);
+    c.strokeStyle='#495057'; c.lineWidth=3;
+    for(let i=0;i<3;i++){ const a=wheel+i*2.094; c.beginPath(); c.moveTo(wxl,-18); c.lineTo(wxl+Math.cos(a)*11,-18+Math.sin(a)*11); c.stroke(); }
+  }
+  c.restore();
+  if(parked){                                                          // the first look
+    c.textAlign='center'; c.font=`${30*S}px sans-serif`; c.fillText('✨', x-42*S, y-150*S-Math.sin(time*5)*5);
+    c.fillStyle='#fff'; c.font=`800 ${17*S}px 'Baloo 2',sans-serif`; c.fillText('Who is she?', x-40*S, y-178*S);
+    if(Math.random()<.08) add({x:sx(camX+girlOff)+rand(-40,40)*S, y:gy(camX)-rand(80,190)*S, vy:-.6, g:0, type:'flower', color:'#fff3b0', r:rand(3,6), fade:.02});
+  }
+}
+function signBoard(x,y,text,bg){
+  c.font=`800 ${24*S}px 'Baloo 2',sans-serif`; c.textAlign='center'; c.textBaseline='middle';
+  const w=c.measureText(text).width+30*S; c.fillStyle=bg; rr(x-w/2,y-19*S,w,38*S,9*S); c.fillStyle='#fff'; c.fillText(text,x,y+2*S);
+}
+function drawBuildings(){
+  // school
+  let x=sx(schoolX()), y=gy(schoolX())+2;
+  if(x>-260*S && x<W+260*S){
+    c.fillStyle='#d9704f'; c.fillRect(x-170*S,y-170*S,340*S,170*S); c.fillRect(x-52*S,y-232*S,104*S,70*S);
+    c.fillStyle='#8c2f39'; c.beginPath(); c.moveTo(x-64*S,y-232*S); c.lineTo(x,y-280*S); c.lineTo(x+64*S,y-232*S); c.fill();
+    c.fillRect(x-180*S,y-180*S,360*S,14*S);
+    for(let i=-3;i<=3;i++) if(Math.abs(i)>1) for(let r=0;r<2;r++){ c.fillStyle='#fff'; c.fillRect(x+(i*46-16)*S,y+(-148+r*66)*S,32*S,40*S); c.fillStyle='#74c0fc'; c.fillRect(x+(i*46-13)*S,y+(-145+r*66)*S,26*S,34*S); }
+    c.fillStyle='#5c3d2e'; rr(x-32*S,y-78*S,64*S,78*S,26*S);
+    signBoard(x,y-193*S,'SCHOOL','#1864ab');
+    const ring=Math.max(0,1-(time-st.bell)/2.5);                       // bell
+    c.save(); c.translate(x,y-258*S); c.rotate(Math.sin(time*22)*.6*ring);
+    c.fillStyle='#ffd166'; c.beginPath(); c.moveTo(-18*S,26*S); c.quadraticCurveTo(-14*S,0,0,0); c.quadraticCurveTo(14*S,0,18*S,26*S); c.fill(); dot(0,29*S,5*S); c.restore();
+    limb([[x+150*S,y-180*S],[x+150*S,y-250*S]],4*S,'#eee'); c.fillStyle='#ffd166'; c.beginPath(); c.moveTo(x+150*S,y-250*S);
+    c.quadraticCurveTo(x+172*S,y-244*S+Math.sin(time*4)*6,x+196*S,y-263*S); c.lineTo(x+150*S,y-222*S); c.fill();
+  }
+  // signpost to college
+  const post=2.3*L+.45*W; x=sx(post); y=gy(post);
+  if(u>2.9 && x>-150 && x<W+150){ limb([[x,y],[x,y-215*S]],7*S,'#8d6e4a'); signBoard(x-30*S,y-222*S,'COLLEGE →','#2b8a3e'); }
+  // college
+  const cx=3.7*L+.05*W; x=sx(cx); y=gy(cx)+2;
+  if(x>-280*S && x<W+280*S){
+    c.fillStyle='#e9d8b4'; c.fillRect(x-190*S,y-165*S,380*S,165*S);
+    c.fillStyle='#b08968'; c.beginPath(); c.moveTo(x-125*S,y-180*S); c.lineTo(x,y-285*S); c.lineTo(x+125*S,y-180*S); c.fill();
+    c.fillRect(x-200*S,y-182*S,400*S,20*S); c.fillRect(x-200*S,y-12*S,400*S,12*S);
+    c.fillStyle='#fffaf0'; for(let i=-3;i<=3;i++) c.fillRect(x+(i*55-9)*S,y-162*S,18*S,150*S);
+    c.fillStyle='#fff'; dot(x,y-254*S,13*S); limb([[x,y-254*S],[x,y-263*S]],2.5*S,'#333'); limb([[x,y-254*S],[x+7*S,y-250*S]],2.5*S,'#333');
+    signBoard(x,y-215*S,'COLLEGE','#7b2d26');
+  }
+}
+
+/* ===================== SCENERY ===================== */
+const stars = Array.from({length:120}, () => [Math.random(), Math.random()*.6, rand(.5,1.8)]);
+const houses = Array.from({length:14}, (_,i) => ({w:rand(55,90), h:rand(60,140), c:i%4}));
+
+function drawSky(){
+  const i = Math.floor(u), t = ease(clamp((u-i-.8)/.2));
+  const a = CHAPTERS[Math.min(i,N-1)], b = CHAPTERS[Math.min(i+1,N-1)];
+  const col = n => mix(a[n],b[n],t);
+  const g = c.createLinearGradient(0,0,0,H*.85); g.addColorStop(0,col(1)); g.addColorStop(1,col(2));
+  c.fillStyle=g; c.fillRect(0,0,W,H);
+  const night = (k) => [5,9].includes(k)?1:0;
+  const nt = lerp(night(Math.min(i,N-1)), night(Math.min(i+1,N-1)), t);
+  if(nt>0){ c.fillStyle='#fff'; for(const [x,y,r] of stars){ c.globalAlpha=nt*(.5+.5*Math.sin(time*2+x*40)); dot(x*W,y*H,r); } c.globalAlpha=1; }
+  const ox = W*.84 - (u%1)*W*.12, oy = H*.17 + Math.sin(u*1.3)*18;   // sun / moon
+  c.fillStyle = nt>.5?'#fdf6d8':'#ffd166'; c.shadowColor=c.fillStyle; c.shadowBlur=40; dot(ox,oy,26); c.shadowBlur=0;
+  if(nt>.5){ c.fillStyle=col(1); dot(ox+11,oy-7,22); }
+  else { c.fillStyle='#ffffffb0'; for(let k=0;k<4;k++){ const x=((k*420 - camX*.08 + time*9)%(W+300)+W+300)%(W+300)-150, y=H*(.12+.09*(k%3));
+    dot(x,y,20); dot(x+24,y-9,27); dot(x+52,y,19); rr(x,y,52,20,10); } }
+  return {col, nt};
+}
+function drawHills(color, speed, amp, y){
+  c.fillStyle=color; c.beginPath(); c.moveTo(0,H);
+  for(let x=0;x<=W+20;x+=20){ const wx=x+camX*speed; c.lineTo(x, y - Math.sin(wx*.006)*amp - Math.sin(wx*.013)*amp*.5); }
+  c.lineTo(W,H); c.fill();
+}
+function drawTown(){
+  const gap=115, off=camX*.45;
+  for(let i=Math.floor(off/gap)-2; i<(off+W)/gap+2; i++){
+    const h=houses[((i%14)+14)%14], x=i*gap-off, hh=h.h*Math.max(.7,S), y=baseY-12-hh;
+    c.fillStyle=['#5a4b81','#6d5a7e','#4b5d85','#7a5470'][h.c]; c.fillRect(x,y,h.w,hh+H);
+    c.beginPath(); c.moveTo(x-7,y); c.lineTo(x+h.w/2,y-26); c.lineTo(x+h.w+7,y); c.fill();
+    const on = ease_.light;
+    for(let r=0;r<3;r++) for(let k=0;k<2;k++){
+      const lit = on>.05 && on*8 > ((i*3+r*2+k)%7+7)%7;
+      c.fillStyle = lit?'#ffe28a':'#1c1838'; if(lit){ c.shadowColor='#ffd166'; c.shadowBlur=14; }
+      c.fillRect(x+10+k*(h.w-34), y+12+r*hh*.28, 14, 16); c.shadowBlur=0;
+    }
+  }
+  if(ease_.light>.02){                              // string lights
+    c.globalAlpha=ease_.light;
+    for(let x=-(camX*.45%90); x<W+90; x+=90){
+      c.strokeStyle='#fff5'; c.lineWidth=1.5; c.beginPath(); c.moveTo(x,H*.53); c.quadraticCurveTo(x+45,H*.53+30,x+90,H*.53); c.stroke();
+      for(let k=1;k<4;k++){ const t=k/4; c.fillStyle=COLORS[(k+(time*3|0))%6]; c.shadowColor=c.fillStyle; c.shadowBlur=12; dot(x+90*t,H*.53+60*t*(1-t),4); } c.shadowBlur=0;
+    }
+    c.globalAlpha=1;
+  }
+}
+function drawGround(color){
+  // ground split at every stair edge
+  const left = camX - W/2 - 40, right = camX + W/2 + 40;
+  const edges = [left];
+  for(let k=1;k<N;k++) for(let j=0;j<4;j++){ const x=stairX(k)-RUN()*(4-j); if(x>left && x<right) edges.push(x); }
+  edges.push(right); edges.sort((a,b)=>a-b);
+  for(let i=0;i<edges.length-1;i++){
+    const x=sx(edges[i]), w=edges[i+1]-edges[i]+1, y=gy(edges[i]+.5);
+    c.fillStyle=color; c.fillRect(x,y,w,H-y+200);
+    c.fillStyle='#ffffff40'; c.fillRect(x,y,w,5);
+    c.fillStyle='#0002'; c.fillRect(x,y+26*S,w,H);
+  }
+  c.fillStyle='#fff6';
+  for(let x=Math.floor(left/90)*90; x<right; x+=90) c.fillRect(sx(x), gy(x)+44*S, 36*S, 4*S);
+}
+function drawYearGates(){
+  c.textAlign='center'; c.textBaseline='middle';
+  for(let k=1;k<N;k++){
+    if(k===8) continue;                          // the engagement arch stands here
+    const wx = stairX(k)+90*S, x = sx(wx); if(x<-200||x>W+200) continue;
+    const y = gy(wx), passed = camX >= wx, h = 235*S, w = 92*S;
+    c.lineWidth=8*S; c.lineCap='round'; c.strokeStyle = passed?'#ffd166':'#ffffff66';
+    if(passed){ c.shadowColor='#ffd166'; c.shadowBlur=20; }
+    c.beginPath(); c.moveTo(x-w,y); c.lineTo(x-w,y-h+40*S); c.quadraticCurveTo(x,y-h-55*S,x+w,y-h+40*S); c.lineTo(x+w,y); c.stroke();
+    c.shadowBlur=0;
+    c.fillStyle = passed?'#ffd166':'#ffffffcc'; rr(x-52*S,y-h-27*S,104*S,40*S,14*S);
+    c.fillStyle='#2b2250'; c.font=`800 ${28*S}px 'Baloo 2',sans-serif`; c.fillText(CHAPTERS[k][0], x, y-h-6*S);
+    // year painted on the step
+    c.fillStyle = passed?'#ffd166':'#fffa'; c.font=`800 ${24*S}px 'Baloo 2',sans-serif`; c.fillText('★ '+CHAPTERS[k][0]+' ★', x, y+17*S);
+  }
+}
+const anchor = k => stairX(k) + L*.5;           // middle of year k
+
+function drawProps(){
+  // 2022 gift box
+  let wx = schoolX()+68*S, x=sx(wx);
+  if(x>-150&&x<W+150){ const y=gy(wx), o=ease_.gift, s=S;
+    c.fillStyle='#7b5cff'; rr(x-36*s,y-56*s,72*s,56*s,6*s); c.fillStyle='#ffd166'; c.fillRect(x-7*s,y-56*s,14*s,56*s);
+    c.save(); c.translate(x+o*55*s, y-64*s - Math.sin(o*Math.PI)*90*s + o*20*s); c.rotate(o*2.2);
+    c.fillStyle='#9d80ff'; rr(-42*s,-9*s,84*s,18*s,5*s); c.fillStyle='#ffd166';
+    c.beginPath(); c.ellipse(-13*s,-16*s,14*s,8*s,.5,0,7); c.ellipse(13*s,-16*s,14*s,8*s,-.5,0,7); c.fill(); c.restore();
+    if(st.gift && Math.random()<.15) add({x,y:y-55*s,vx:rand(-2,2),vy:rand(-4,-1),type:pick(['fly','flower']),g:-.01,drag:.98,fade:.006,r:rand(4,8)});
+  }
+  // 2023 garden
+  const g = ease_.garden;
+  if(g>.01) for(let i=0;i<40;i++){
+    const wx=stairX(4)+60*S+i*(L/40), x=sx(wx); if(x<-40||x>W+40) continue;
+    const t=clamp(g*1.6 - (i*7%40)/70), y=gy(wx), h=(30+(i*13%50))*S*t, tx=x+Math.sin(time*1.5+i)*4*t;
+    if(t<=0) continue;
+    c.strokeStyle='#2d6a4f'; c.lineWidth=3*S; c.beginPath(); c.moveTo(x,y+2); c.quadraticCurveTo(x+6*S,y-h/2,tx,y-h); c.stroke();
+    flowerShape(tx,y-h,14*S*t,COLORS[i%6],time*.5+i);
+  }
+  // 2027 crackers on the ground
+  for(let i=0;i<5;i++){
+    const wx=camX+[-230,-160,165,235,300][i]*S, x=sx(wx); if(u<9) break;
+    const y=gy(wx); c.fillStyle=COLORS[i%5]; rr(x-7*S,y-30*S,14*S,30*S,3*S);
+    c.strokeStyle='#fff'; c.lineWidth=2; c.beginPath(); c.moveTo(x,y-30*S); c.quadraticCurveTo(x+9*S,y-40*S,x+5*S,y-46*S); c.stroke();
+    const live = crackerT>0;
+    if(live || Math.random()<.2) add({x:x+5*S,y:y-46*S,vx:rand(-2,2),vy:rand(live?-9:-3,-1),color:pick(['#ffd166','#fff','#ff924c']),type:'spark',g:.15,fade:live?.025:.06,r:2});
+    if(live && Math.random()<.06){ burst(x+rand(-30,30),y-rand(30,140)*S,18,'spark',5,{fade:.035,r:2}); boom(.12,3000,.2); }
+  }
+}
+function spawnBalloons(){
+  balloons = Array.from({length:8}, (_,i)=>({x:(i+.5)/8, y:rand(.5,.72), color:COLORS[i%6], v:rand(.0004,.001), p:rand(0,6)}));
+  st.popped=0; $('#s6').textContent='0 of 8 popped';
+}
+spawnBalloons();
+function drawFloaters(k){
+  if(chapter===5) for(const b of balloons){
+    b.y -= b.v*k; if(b.y<.4) b.y=.8;
+    const x=b.x*W+Math.sin(time+b.p)*12, y=b.y*H, r=Math.min(28,W/18); b.sx=x; b.sy=y; b.r=r;
+    c.strokeStyle='#0006'; c.lineWidth=1; c.beginPath(); c.moveTo(x,y+r*1.2); c.quadraticCurveTo(x+9,y+r*2,x,y+r*2.8); c.stroke();
+    c.fillStyle=b.color; c.beginPath(); c.ellipse(x,y,r,r*1.2,0,0,7); c.fill();
+    c.fillStyle='#fff8'; c.beginPath(); c.ellipse(x-r*.35,y-r*.4,r*.18,r*.35,.6,0,7); c.fill();
+  }
+  for(const l of lanterns){
+    l.y -= l.v*k; const x=l.x*W+Math.sin(time+l.p)*15, y=l.y*H, s=l.s;
+    c.shadowColor='#ffb347'; c.shadowBlur=28; c.fillStyle='#ffb347';
+    c.beginPath(); c.moveTo(x-13*s,y-18*s); c.quadraticCurveTo(x,y-28*s,x+13*s,y-18*s); c.lineTo(x+9*s,y+14*s); c.lineTo(x-9*s,y+14*s); c.fill();
+    c.shadowBlur=0; c.fillStyle='#fff3b0'; dot(x,y+8*s,4*s);
+  }
+  lanterns = lanterns.filter(l=>l.y>-.1);
+}
+
+/* ===================== COLLEGE FUN, JOB AND ENGAGEMENT ===================== */
+const onScreen = (x,m=320) => x>-m*S && x<W+m*S;
+function bunting(y, amount){
+  for(let x=-(camX*.4%100)-100; x<W+100; x+=100){
+    limb([[x,y],[x+50,y+22],[x+100,y]],1.5,'#fff8');
+    for(let i=1;i<5;i++){ const t=i/5, px=x+100*t, py=y+44*t*(1-t);
+      c.fillStyle=COLORS[(i+Math.round((x+camX*.4)/100))%6+0]||'#ffd166'; c.beginPath(); c.moveTo(px-8,py); c.lineTo(px+8,py); c.lineTo(px,py+17); c.fill();
+      if(amount>i/6){ c.fillStyle='#ffe066'; c.shadowColor='#ffb703'; c.shadowBlur=14; dot(px+10,py+3,3.5); c.shadowBlur=0; } }
+  }
+}
+function drawBackdrops(){
+  const g=ease_.garden;
+  if(u>4 && u<5){                                       // 2023 festival
+    c.globalAlpha=Math.min(1,(u-4)*5,(5-u)*5); bunting(H*.46,g); bunting(H*.52,g); c.globalAlpha=1;
+    if(Math.random()<g*.04) firework(rand(W*.1,W*.9), rand(H*.38,H*.52));
+  }
+  let wx=4.4*L, x=sx(wx), y=gy(wx);                     // 2024 party
+  if(u>4.9 && u<6.1){
+    const a=Math.min(1,(u-4.9)*5,(6.1-u)*5);
+    c.save(); c.globalCompositeOperation='lighter';
+    for(let i=0;i<4;i++){ const bx=W*(.12+i*.25), sw=Math.sin(time*1.6+i*1.7)*W*.22;
+      c.globalAlpha=.16*a; c.fillStyle=COLORS[i]; c.beginPath(); c.moveTo(bx,0); c.lineTo(bx+sw-55,baseY); c.lineTo(bx+sw+55,baseY); c.fill(); }
+    c.restore();
+    if(Math.random()<.07*a) add({x:x+rand(-150,150)*S, y:y-rand(20,120)*S, vx:rand(-1,1), vy:-1.6, g:0, type:'note', r:rand(16,26)*S, fade:.012});
+  }
+  if(onScreen(x)){
+    for(const side of [-1,1]){ const bx=x+side*160*S;
+      c.fillStyle='#14102b'; rr(bx-34*S,y-130*S,68*S,130*S,9*S);
+      const beat=1+Math.abs(Math.sin(time*7))*.12;
+      for(const [dy,r] of [[-95,17],[-43,25]]){ c.fillStyle='#b388ff'; dot(bx,y+dy*S,r*S*beat); c.fillStyle='#14102b'; dot(bx,y+dy*S,r*.5*S); } }
+    const by=y-262*S; limb([[x,0],[x,by]],2,'#fff6');
+    c.fillStyle='#ced4da'; dot(x,by,24*S);
+    for(let i=0;i<14;i++){ const a=i*2.4+time*2; c.fillStyle=COLORS[i%7]; c.fillRect(x+Math.cos(a)*(i%4+1)*5*S-3*S, by+Math.sin(i*1.7)*18*S, 6*S, 5*S); }
+  }
+  wx=5.4*L; x=sx(wx); y=gy(wx)+2;                       // 2025 cafe
+  if(onScreen(x)){
+    c.fillStyle='#a47148'; c.fillRect(x-170*S,y-215*S,340*S,215*S);
+    c.fillStyle='#ffe8b0'; rr(x-145*S,y-160*S,115*S,100*S,8*S); rr(x+30*S,y-160*S,115*S,100*S,8*S);
+    for(let i=0;i<8;i++){ c.fillStyle=i%2?'#fff':'#e63946'; const ax=x+(-180+i*45)*S;
+      c.fillRect(ax,y-215*S,46*S,30*S); dot(ax+23*S,y-185*S,23*S); }
+    signBoard(x,y-240*S,'☕ CAFÉ','#6f4518');
+  }
+  wx=6.6*L; x=sx(wx); y=gy(wx)+2;                       // 2026 office
+  if(onScreen(x)){
+    c.fillStyle='#457b9d'; c.fillRect(x-120*S,y-270*S,240*S,270*S);
+    for(let r=0;r<5;r++) for(let k=0;k<5;k++){ c.fillStyle=(r+k)%3?'#a8dadc':'#f1faee'; c.fillRect(x+(-105+k*45)*S, y+(-255+r*38)*S, 30*S, 24*S); }
+    c.fillStyle='#1d3557'; c.fillRect(x-28*S,y-62*S,56*S,62*S);
+    signBoard(x,y-286*S,st.job?'HE GOT THE JOB! 💼':'OFFICE','#1d3557');
+  }
+}
+function drawCafeTable(){
+  const wx=5.4*L, x=sx(wx), y=gy(wx); if(!onScreen(x,100)) return;
+  limb([[x,y],[x,y-82*S]],6*S,'#3d2c1e'); limb([[x-16*S,y-2],[x+16*S,y-2]],5*S,'#3d2c1e');
+  c.fillStyle='#e9c46a'; rr(x-27*S,y-88*S,54*S,9*S,4*S);
+  for(const k of [-1,1]){ const cx=x+k*13*S; c.fillStyle='#fff'; rr(cx-7*S,y-102*S,14*S,14*S,3*S);
+    c.strokeStyle='#fff9'; c.lineWidth=2; c.beginPath(); c.moveTo(cx,y-106*S);
+    c.bezierCurveTo(cx+8*S,y-114*S,cx-8*S,y-120*S,cx+Math.sin(time*3+k)*4,y-132*S); c.stroke(); }
+}
+
+/* FAMILIES: change names of relations or colours here */
+const FAMILY = [
+  // side -1 = boy's family (left), 1 = girl's family (right); place 0 stands nearest the couple
+  {side:-1, place:0, man:false, top:'#2a9d8f', size:.9,  hair:'#2b1b17'},          // his mum
+  {side:-1, place:1, man:true,  top:'#3d5a80', size:.95, hair:'#495057'},          // his dad
+  {side:-1, place:2, man:false, top:'#f4a261', size:.72, hair:'#231815'},          // his sister
+  {side: 1, place:0, man:false, top:'#9d4edd', size:.9,  hair:'#3d2317'},          // her mum
+  {side: 1, place:1, man:true,  top:'#bc6c25', size:.95, hair:'#6c757d'},          // her dad
+  {side: 1, place:2, man:true,  top:'#52b788', size:.7,  hair:'#231815'}           // her brother
+];
+function drawRelative(m, i, x, y, walking){
+  const Z=S*m.size*clamp(W/(520*S), .76, 1), f=-m.side;
+  const cyc=(time*.8+i*.37)%1, swing=walking?0:ease(clamp((cyc-.15)/.3))-ease(clamp((cyc-.7)/.3));
+  c.fillStyle='#0004'; c.beginPath(); c.ellipse(x,y+2,30*Z,6*Z,0,0,7); c.fill();
+  c.save(); c.translate(x,y+(walking?-Math.abs(Math.sin(time*7+i))*5*Z:0)); c.scale(Z*f,Z);
+  const step=walking?Math.sin(time*7+i)*18:6;
+  if(m.man){ limb([[0,-66],[-step,-6]],14,'#f8f9fa'); limb([[0,-66],[step,-6]],14,'#f8f9fa'); }
+  c.fillStyle='#5c3d2e'; rr(-step-8,-9,22,9,4); rr(step-8,-9,22,9,4);
+  const arm=(a,col)=>{ const e=joint([0,-128],a,28), h=joint(e,a+.4,28); limb([[0,-128],e,h],9,'#dca47a'); limb([[0,-128],e],13,col); return h; };
+  arm(.5,m.top);                                                       // far arm holds the flower basket
+  const bk=joint(joint([0,-128],.5,28),.9,28);
+  c.fillStyle='#a47148'; c.beginPath(); c.arc(bk[0],bk[1],13,0,3.14); c.fill(); c.fillStyle='#ffb703'; for(const d of [-7,0,7]) dot(bk[0]+d,bk[1]-2,5);
+  if(!m.man){ c.fillStyle=m.hair; dot(-17,-166,14); }
+  if(m.man){ c.fillStyle=m.top; c.beginPath(); c.moveTo(-15,-138); c.lineTo(-23,-50); c.lineTo(23,-50); c.lineTo(16,-138); c.fill(); limb([[3,-134],[3,-96]],3,'#ffd166'); }
+  else { c.fillStyle=m.top; c.beginPath(); c.moveTo(-14,-138); c.lineTo(-13,-90); c.lineTo(-29,-5); c.lineTo(29,-5); c.lineTo(13,-90); c.lineTo(15,-138); c.fill();
+    limb([[-27,-9],[27,-9]],6,'#ffd166'); limb([[-13,-134],[12,-92],[17,-10]],8,'#ffd166'); }
+  drawHead(m.man, 3, -164, swing>.5, null, m.hair);
+  if(!m.man){ c.fillStyle='#d00000'; dot(16,-174,2.4); }
+  const a=lerp(.2,2.5,swing), h=arm(a,m.top);
+  c.restore();
+  if(!walking && cyc>.34 && m.last!==Math.floor(time*.8+i*.37)){       // throw a handful of flowers
+    m.last=Math.floor(time*.8+i*.37);
+    for(let n=0;n<(reduce?2:6);n++) add({x:x+h[0]*Z*f, y:y+h[1]*Z, vx:f*rand(1,4.5), vy:rand(-7.5,-3.5), g:.13, drag:.98, fade:.007, type:'flower', r:rand(4,7), color:pick(['#ffb703','#fb8500','#ff5d8f','#fff','#ffd6e0'])});
+  }
+}
+const carpet = Array.from({length:150}, () => ({x:rand(-1,1), y:Math.random(), c:pick(['#ffb703','#fb8500','#ff5d8f','#fff']), r:rand(2.5,5), a:rand(0,6)}));
+function drawEngagement(){
+  const wx=7.35*L, x=sx(wx); if(x<-W*.7 || x>W*1.7) return;
+  const y=gy(wx), R=120*S, top=y-180*S;
+  limb([[x-R,y],[x-R,top]],10*S,'#8c2f39'); limb([[x+R,y],[x+R,top]],10*S,'#8c2f39');
+  for(let i=0;i<=30;i++){ const a=Math.PI+i/30*Math.PI, px=x+Math.cos(a)*R, py=top+Math.sin(a)*R;
+    flowerShape(px,py,11*S,i%2?'#fb8500':'#ffb703',time*.4+i); }
+  for(const k of [-1,1]) for(let i=0;i<9;i++) flowerShape(x+k*R+Math.sin(time*2+i)*3, top+i*19*S, 8*S, i%2?'#ffb703':'#ff5d8f', i);
+  for(let i=1;i<7;i++){ const px=x-R+i*R*2/7, len=(20+(i%3)*14)*S, py=top-Math.sin(Math.acos((px-x)/R))*R;
+    for(let j=1;j<4;j++){ c.fillStyle=j%2?'#fff':'#ffb703'; dot(px+Math.sin(time*2+i)*j, py+j*len/3, 3.5*S); } }
+  signBoard(x,top-R-24*S,'Engaged · Nov 2026 💍','#8c2f39');
+  const spread=prog(8.05,8.5);                           // flower carpet
+  for(let i=0;i<carpet.length*spread;i++){ const f=carpet[i]; flowerShape(x+f.x*W*.5, y+8+f.y*36*S, f.r, f.c, f.a); }
+}
+function drawFamilies(){
+  const wx=7.35*L, x=sx(wx); if(u<8 || x<-W*.7 || x>W*1.7) return;
+  const y=gy(wx), walk=prog(8.02,8.3), gap=Math.min(50*S, (W/2-110*S)/2);
+  for(let i=FAMILY.length-1;i>=0;i--){
+    const m=FAMILY[i], off=m.side*lerp(W*.5+60*S+m.place*50*S, 90*S+m.place*gap, walk);
+    drawRelative(m, i, x+off, y+6, walk<.99);
+  }
+  if(walk>.9){ c.font=`800 ${15*S}px 'Baloo 2',sans-serif`; c.fillStyle='#fff'; c.textAlign='center'; c.shadowColor='#000'; c.shadowBlur=6;
+    c.fillText("Boy's family", Math.max(52*S,x-150*S), y-188*S); c.fillText("Girl's family", Math.min(W-52*S,x+150*S), y-188*S); c.shadowBlur=0; }
+}
+function drawRing(y){
+  if(!st.ring || u<8 || u>=9) return;
+  const x=sx(7.35*L), ry=y-215*S+Math.sin(time*3)*5;
+  c.strokeStyle='#ffd166'; c.lineWidth=5*S; c.shadowColor='#fff'; c.shadowBlur=18; c.beginPath(); c.arc(x,ry,13*S,0,7); c.stroke();
+  c.fillStyle='#e0fbfc'; c.beginPath(); c.moveTo(x,ry-30*S); c.lineTo(x+9*S,ry-19*S); c.lineTo(x,ry-10*S); c.lineTo(x-9*S,ry-19*S); c.fill(); c.shadowBlur=0;
+}
+
+/* ===================== CHAPTER CHANGES ===================== */
+const odo=$('#odo');
+odo.innerHTML = '<span><i>2</i></span><span><i>0</i></span>' + [0,1].map(()=>`<span>${[...'0123456789'].map(d=>`<i>${d}</i>`).join('')}</span>`).join('');
+function setYear(y){ const s=String(y); [...odo.children].slice(2).forEach((el,i)=>el.style.transform=`translateY(${-38*s[i+2]}px)`); }
+const tl=$('#tl');
+CHAPTERS.forEach((ch,i)=>{ const b=document.createElement('button'); b.textContent=ch[0]; b.onclick=()=>scrollTo({top:(i===N-1?i+.6:i?i+.45:0)*SCREENS*U, behavior:'smooth'}); tl.append(b); });
+
+function enter(k, before){
+  $$('.card').forEach(el=>el.classList.toggle('on', +el.dataset.ch===k));
+  [...tl.children].forEach((b,i)=>b.classList.toggle('on',i===k));
+  $('#finale').classList.toggle('on', k===N-1);
+  setYear(CHAPTERS[k][5]);
+  if(k===5 && st.popped===8) spawnBalloons();
+  if(before>=0 && k>before && k>0){            // celebrate every step into a new year
+    burst(W/2, H*.6, 40, 'paper', 9, {g:.15, fade:.014, r:5});
+    if(k>=5) burst(W/2, H*.6, 10, 'heart', 5, {color:'#ff5d8f', g:-.02, r:7});
+    boom(.25,2000,.15);
+  }
+  if(k===N-1){ paperBomb(); flowerShower(); crackers(); for(let i=0;i<5;i++) setTimeout(()=>chapter===N-1&&firework(), i*280); }
+}
+
+/* ===================== INTERACTIONS ===================== */
+$('#sw').onclick = e => {
+  st.light=!st.light; e.currentTarget.setAttribute('aria-checked',st.light);
+  $('#s1').textContent = st.light?'He sees her for the first time ✨':'The window is up'; boom(.05,4000,.2);
+  if(st.light) burst(W/2,H*.5,30,'dot',6,{color:'#ffd166',g:0,fade:.02});
+};
+
+/* one reusable drag control: el = track, axis = x|y, draw(value 0..1), done(value) */
+function drag(id, axis, draw, done){
+  const el=$(id), k=el.querySelector('.knob'); let v=0, start=null, from=0;
+  const range = () => axis==='x' ? el.clientWidth-k.offsetWidth-8 : el.clientHeight-k.offsetHeight-4;
+  const set = n => { v=clamp(n); k.style.transform = `translate${axis.toUpperCase()}(${v*range()}px)`; draw(v, v*range()); };
+  k.style[axis==='x'?'left':'top']='4px';
+  k.addEventListener('pointerdown', e=>{ start=axis==='x'?e.clientX:e.clientY; from=v; k.setPointerCapture(e.pointerId); });
+  k.addEventListener('pointermove', e=>{ if(start!==null) set(from + ((axis==='x'?e.clientX:e.clientY)-start)/(range()||1)); });
+  const up = () => { if(start===null) return; start=null; done(v,set,from); };
+  k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
+  k.addEventListener('click', e=>{ if(e.detail===0){ const old=v; set(v>.5?0:1); done(v,set,old); } });  // keyboard
+  set(0);
+}
+/* cord: springs back after every pull */
+drag('#cord','y', (v,px)=>{ $('#cord .line').style.height = (8+px)+'px'; }, (v,set)=>{
+  if(v>.6){
+    st.bell=time; boom(.5,5000,.25); $('#s2').textContent='Ding ding! Class begins 🔔';
+    burst(sx(schoolX()), gy(schoolX())-230*S, 40, 'paper', 7, {g:.1, fade:.01, r:5});
+  }
+  set(0);
+});
+drag('#ribbon','x', (v,px)=>{ $('#ribbon .fill').style.width=(px+20)+'px'; }, (v,set)=>{
+  const open = v>.8; set(open?1:0);
+  if(open && !st.gift){ burst(sx(schoolX()+68*S), gy(schoolX())-60*S, 70,'paper',9,{g:.15,fade:.01,r:5}); boom(.3,2000,.3); }
+  st.gift=open; $('#s3').textContent = open?'Good luck at college! 🦋':'Something is inside';
+});
+drag('#band','x', (v,px)=>{ st.garden=v; $('#band .fill').style.width=(px+20)+'px'; $('#s4').textContent=`Festival lights ${Math.round(v*100)}%`+(v>.95?' 🎆 full fest':''); }, ()=>{});
+drag('#zip','x', (v,px)=>{
+  const p=px+21, gap=54*clamp(v*3);
+  $('#zip .cover').style.clipPath = v<.01?'none':`polygon(0 ${56-gap}px, ${p}px 56px, 0 ${56+gap}px, 0 112px, 100% 112px, 100% 0, 0 0)`;
+  if(v>.95) $('#zip .cover').style.clipPath='inset(0 0 100% 0)';
+  $('#zip .teeth').style.left=p+'px';
+}, (v,set)=>{ const open=v>.6; set(open?1:0); st.zip=open; $('#s5').textContent=open?'Fest, party and coffee 💛':'Zipped'; if(open) boom(.2,3000,.15); });
+drag('#lever','y', ()=>{}, (v,set)=>{
+  if(v>.6){
+    st.job=true; paperBomb(); $('#s7').textContent='Offer letter: he got the job! 💼';
+  }
+  set(0);
+});
+drag('#ring','x', (v,px)=>{ $('#ring .fill').style.width=(px+20)+'px'; }, (v,set)=>{
+  const yes=v>.8; set(yes?1:0);
+  if(yes && !st.ring){ paperBomb(); flowerShower();
+    for(let i=0;i<6;i++) lanterns.push({x:rand(.05,.95), y:rand(.85,1.25), v:rand(.0018,.0035), s:rand(.6,1.2), p:rand(0,6)}); }
+  st.ring=yes; $('#s8').textContent=yes?'She said yes! 💖':'Waiting for the ring';
+});
+cv.addEventListener('click', e=>{
+  const x=e.clientX, y=e.clientY;
+  if(chapter===5){
+    const i=balloons.findIndex(b=>Math.hypot(x-b.sx, y-b.sy) < b.r*1.5);
+    if(i>=0){ burst(x,y,30,'paper',6,{color:balloons[i].color,fade:.02,r:5}); add({x,y,type:'heart',r:10,vy:-2,g:0,color:'#ff5d8f'});
+      balloons.splice(i,1); boom(.12,3500,.4); st.popped++;
+      $('#s6').textContent = st.popped===8?'All wishes released! 🎈':`${st.popped} of 8 popped`; }
+  } else if(chapter===N-1) firework(x,y);
+  else burst(x,y,6,chapter>=5?'heart':'flower',3,{color:chapter>=5?'#ff5d8f':'#fff3b0',g:-.03,fade:.025,r:6});
+});
+$$('.party button').forEach(b=>b.onclick=()=>({
+  fire:()=>{ for(let i=0;i<6;i++) setTimeout(firework,i*170); },
+  cracker:crackers, bomb:paperBomb, flower:flowerShower,
+  again:()=>scrollTo({top:0,behavior:'smooth'})
+})[b.dataset.fx]());
+$('#snd').onclick = e => { soundOn=!soundOn; e.currentTarget.textContent=soundOn?'🔊 Sound':'🔇 Sound'; e.currentTarget.setAttribute('aria-pressed',soundOn); boom(.2,2000,.2); };
+
+let auto=false, autoY=0;
+const setAuto = on => { auto=on; autoY=scrollY; $('#auto').textContent=on?'❚❚ Pause':'▶ Auto play'; };
+$('#auto').onclick = () => setAuto(!auto);
+['wheel','touchstart'].forEach(ev=>addEventListener(ev, e=>{ if(auto && !(e.target.closest && e.target.closest('#auto'))) setAuto(false); }, {passive:true}));
+
+/* ===================== MAIN LOOP ===================== */
+let last=performance.now(), fwTimer=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000), k=dt*60; last=now; time+=dt;
+  if(auto){ autoY+=H*.0045*k; scrollTo(0,autoY); if(autoY >= (N-.3)*SCREENS*U) setAuto(false); }
+
+  const target = clamp(scrollY/(SCREENS*U), 0, N-.01);
+  u += (target-u) * Math.min(1, .12*k);                 // smooth scrolling
+  camX = camAt(u);
+  for(const key of ['light','gift']) ease_[key] = lerp(ease_[key], st[key]?1:0, Math.min(1,.07*k));
+  ease_.garden = lerp(ease_.garden, st.garden, .1);
+  const ch = Math.floor(u);
+  if(ch!==chapter){ const before=chapter; chapter=ch; enter(ch,before); }
+  $('#hint').style.opacity = u<.15?1:0;
+
+  // where the two of them are, decided by the story
+  const gap=36*S;
+  let bx, gx;
+  if(u<3)       bx = camX + lerp(-.65*W, -gap, prog(2,2.35));
+  else if(u<3.65) bx = camX + lerp(-gap, .36*W, prog(3.15,3.6));
+  else          bx = camX + lerp(lerp(.36*W, 0, prog(3.65,4)), -gap, prog(4,4.4));
+  if(u<.95)     gx = camX + lerp(-.38*W, .17*W, prog(0,.9));
+  else if(u<3)  gx = camX + lerp(.17*W, gap, prog(1.98,2.3));
+  else if(u<4.05) gx = lerp(camAt(3)+gap, schoolX(), prog(3,3.25));
+  else          gx = camX + lerp(-.65*W, gap, prog(4.05,4.45));
+  camE = lerp(camE, elev(camX), .25);
+  const {col, nt} = drawSky();
+  drawHills(col(4), .15, 26, H*.68);
+  const town = clamp(1 - Math.abs(u-1.45)*1.6 + .25);   // houses appear in 2020
+  if(town>0){ c.globalAlpha=town; drawTown(); c.globalAlpha=1; }
+  c.globalAlpha=.75; drawHills(col(4), .35, 16, H*.77); c.globalAlpha=1;
+  drawBuildings();
+  drawBackdrops();
+  drawGround(col(3));
+  drawYearGates();
+  drawProps();
+  drawEngagement();
+  drawFamilies();
+
+  const final = u>=9.15;
+  const firstLook = u>1.3 && u<1.75;                  // 2020, she notices the car
+  const goodbye = u>3.25 && u<3.95;                   // 2022
+  const reunion = u>4.4 && u<4.85;                    // 2023
+  const hasBoy = u>=2;
+  const together = u>5.1 && !final;                   // hand in hand once grown up
+  const party = u>5.3 && u<5.8, cafe = u>6.3 && u<6.8, engaged = u>8.25 && u<8.8;
+  const faceToFace = reunion||party||cafe||engaged||final;
+  movePerson(people.boy, bx, (goodbye && u>3.55)?-1:1);
+  movePerson(people.girl, gx, (firstLook||faceToFace)?-1:(together?people.boy.face:1));
+  const bg=gy(bx), gg=gy(gx);
+  const hold = together ? [(bx+gx)/2 - camX + W/2, (bg+gg)/2 - 98*S] : null;
+  const cheer = final && Math.max(people.boy.amp,people.girl.amp)<.2 ? 1 : 0;
+  const still = P => P.amp<.2;
+  const dance = party && still(people.boy) && still(people.girl);
+  if(hasBoy) drawPerson(people.boy, sx(bx), bg, {hold:dance?null:hold, cheer, dance, wave:(goodbye&&u>3.55||reunion)&&still(people.boy)}, dt);
+  drawPerson(people.girl, sx(gx), gg, {hold:dance?null:hold, cheer, dance, wave:(goodbye||reunion)&&still(people.girl)}, dt);
+  drawCar();                                          // passes in front of her
+  drawCafeTable();
+  drawRing(bg);
+  if(together && Math.random()<.025) add({x:W/2+rand(-10,10), y:bg-215*S, vy:-1, g:-.006, type:'heart', color:'#ff5d8f', r:rand(5,9)*Math.max(S,.7), fade:.012});
+
+  drawFloaters(k);
+  if(u>=9){
+    crackerT = Math.max(0, crackerT-dt);
+    fwTimer -= dt;
+    if(fwTimer<0){ fwTimer=reduce?2:rand(.35,.9); firework(); }
+    if(Math.random()<.08) add({x:rand(0,W), y:-10, vy:1.5, g:.003, drag:1, type:pick(['paper','flower']), r:rand(4,7), fade:.003});
+  }
+  drawParticles(k);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
